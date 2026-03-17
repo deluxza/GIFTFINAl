@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Насти 🤍</title>
+    <style>
+        body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; font-family: sans-serif; color: white; background: #0a0a0a; text-align: center; overflow: hidden; }
+        
+        .container { padding: 30px; background: rgba(255,255,255,0.1); border-radius: 20px; backdrop-filter: blur(10px); width: 280px; z-index: 10; border: 1px solid rgba(255,255,255,0.1); }
+        .photo { width: 100%; border-radius: 10px; margin-top: 15px; display: none; transition: 0.5s; max-height: 300px; object-fit: cover; }
+        
+        .btn { background: white; color: black; padding: 15px 25px; border-radius: 30px; cursor: pointer; font-weight: bold; margin-top: 20px; display: inline-block; user-select: none; transition: 0.3s; }
+        .btn:active { transform: scale(0.9); }
+
+        /* Секретное красное сердечко */
+        #secret-trigger {
+            position: fixed; bottom: 20px; right: 20px;
+            font-size: 40px; cursor: pointer; z-index: 99999;
+            opacity: 0.3; transition: 0.5s; user-select: none;
+        }
+        #secret-trigger:hover { opacity: 1; transform: scale(1.2); }
+
+        /* Анимация летящих элементов */
+        .heart { position: absolute; pointer-events: none; animation: moveUp 3s linear forwards; z-index: 5; }
+        @keyframes moveUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-110vh); opacity: 0; } } 
+
+        #title { transition: all 0.3s ease; animation: pulse 2s infinite; cursor: pointer; user-select: none; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+        #title:hover { color: #ffeb3b; transform: scale(1.1); text-shadow: 0 0 10px rgba(255, 235, 59, 0.7); }
+
+        /* Окно с секретным фото */
+        #secret-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); display: none; 
+            justify-content: center; align-items: center; flex-direction: column;
+            z-index: 100000; text-align: center;
+        }
+        #secret-overlay img { max-width: 85%; border-radius: 15px; border: 3px solid #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="title">24.03.2026</h1>
+        <p id="desc">Насть, этот день начинается здесь...</p>
+        <img id="pic" class="photo" src="">
+        <div class="btn" id="mainBtn">Начать сюрприз</div>
+    </div>
+
+    <div id="secret-trigger">❤️</div>
+
+    <div id="secret-overlay" onclick="this.style.display='none'">
+        <img src="4.jpg" alt="Сюрприз">
+        <h2 style="color: #ff4d6d; margin-top: 20px;">Моя любимая Настюха ❤️</h2>
+    </div>
+
+    <script>
+        const content = [
+            { t: "С днём рождения! ✨", p: "1.jpg" },
+            { t: "Ты очень искренняя, оставайся такой же 🤍", p: "2.jpg" },
+            { t: "Пусть этот год будет самым крутым!", p: "3.jpg" }
+        ];
+        let step = 0;
+
+        function createHeart(emoji = '🤍', isSpecial = false) {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = emoji;
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.top = '100vh';
+            h.style.fontSize = isSpecial ? (Math.random() * 20 + 25) + 'px' : '20px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 3000);
+        }
+
+        const next = () => {
+            if (step < content.length) {
+                document.getElementById('title').innerText = "For you)";
+                document.getElementById('desc').innerText = content[step].t;const img = document.getElementById('pic');
+                img.src = content[step].p;
+                img.style.display = 'block';
+                document.getElementById('mainBtn').innerText = "Дальше";
+                for(let i=0; i<10; i++) createHeart();
+                step++;
+            } else {
+                document.getElementById('desc').innerText = "Надеюсь, тебе понравилось! 😊";
+                document.getElementById('pic').style.display = 'none';
+                document.getElementById('mainBtn').style.display = 'none';
+            }
+        };
+
+        document.getElementById('mainBtn').onclick = next;
+
+        // ПАСХАЛКИ
+        let clicks = 0;
+        document.getElementById('title').onclick = () => {
+            clicks++;
+            if (clicks === 3) {
+                for(let i=0; i<50; i++) {
+                    setTimeout(() => createHeart('💛', true), i * 50);
+                }
+                clicks = 0;
+            }
+            setTimeout(() => { clicks = 0; }, 1000);
+        };
+
+        // ЛОГИКА СЕКРЕТНОГО СЕРДЕЧКА
+        const trigger = document.getElementById('secret-trigger');
+        const overlay = document.getElementById('secret-overlay');
+
+        trigger.onclick = () => {
+            overlay.style.display = 'flex';
+            // Взрыв А, Н и букетов
+            const items = ['🌸', '🌺', '❤️', 'А','Н','А','С','Т','А','С','И','Я', '✨', '🌹'];
+            for(let i=0; i<100; i++) {
+                setTimeout(() => createHeart(items[Math.floor(Math.random()*items.length)], true), i * 60);
+            }
+        };
+    
+    </script>
+</body>
+</html>
